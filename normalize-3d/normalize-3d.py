@@ -1,11 +1,11 @@
 import numpy as np
 
-def normalize_3d(v):
+def normalize_3d(v: list) -> np.ndarray:
     """
-    Normalize 3D vector(s) to unit length.
+    Returns a NumPy array with the same shape as v.
     """
-    v = np.array(v,dtype=float)
-    norm = np.linalg.norm(v,axis=-1,keepdims=True)
-    v_unit = np.where(norm>1e-10,v/norm,v)
-    return v_unit
+    values = np.asarray(v,dtype=np.float64)
+    norms = np.linalg.norm(values,keepdims=True,axis = -1)
+    return np.divide(values, norms, out=np.zeros_like(values), where=norms != 0)
+    
     pass

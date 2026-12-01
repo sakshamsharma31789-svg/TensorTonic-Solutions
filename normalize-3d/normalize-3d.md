@@ -37,11 +37,13 @@ Allows fair comparison between vectors of different original magnitudes.
 For a 3D vector $\mathbf{v} = (v_x, v_y, v_z)$:
 
 **Step 1:** Compute the magnitude (length):
+
 $$
 ||\mathbf{v}|| = \sqrt{v_x^2 + v_y^2 + v_z^2}
 $$
 
 **Step 2:** Divide each component by the magnitude:
+
 $$
 \hat{\mathbf{v}} = \left( \frac{v_x}{||\mathbf{v}||}, \frac{v_y}{||\mathbf{v}||}, \frac{v_z}{||\mathbf{v}||} \right)
 $$
@@ -51,16 +53,19 @@ $$
 ## Properties of Normalized Vectors
 
 **Unit length:**
+
 $$
 ||\hat{\mathbf{v}}|| = 1
 $$
 
 **Same direction:**
+
 $$
 \hat{\mathbf{v}} \parallel \mathbf{v}
 $$
 
 **Scaling relationship:**
+
 $$
 \mathbf{v} = ||\mathbf{v}|| \cdot \hat{\mathbf{v}}
 $$
@@ -74,16 +79,19 @@ Any vector equals its magnitude times its unit vector.
 **Vector:** $\mathbf{v} = (3, 4, 0)$
 
 **Step 1: Compute magnitude**
+
 $$
 ||\mathbf{v}|| = \sqrt{3^2 + 4^2 + 0^2} = \sqrt{9 + 16 + 0} = \sqrt{25} = 5
 $$
 
 **Step 2: Divide components**
+
 $$
 \hat{\mathbf{v}} = \left( \frac{3}{5}, \frac{4}{5}, \frac{0}{5} \right) = (0.6, 0.8, 0)
 $$
 
 **Verification:**
+
 $$
 ||\hat{\mathbf{v}}|| = \sqrt{0.6^2 + 0.8^2 + 0^2} = \sqrt{0.36 + 0.64} = \sqrt{1} = 1 \checkmark
 $$
@@ -95,16 +103,19 @@ $$
 **Vector:** $\mathbf{v} = (1, 2, 2)$
 
 **Magnitude:**
+
 $$
 ||\mathbf{v}|| = \sqrt{1^2 + 2^2 + 2^2} = \sqrt{1 + 4 + 4} = \sqrt{9} = 3
 $$
 
 **Normalized vector:**
+
 $$
 \hat{\mathbf{v}} = \left( \frac{1}{3}, \frac{2}{3}, \frac{2}{3} \right) \approx (0.333, 0.667, 0.667)
 $$
 
 **Verification:**
+
 $$
 ||\hat{\mathbf{v}}|| = \sqrt{\frac{1}{9} + \frac{4}{9} + \frac{4}{9}} = \sqrt{\frac{9}{9}} = 1 \checkmark
 $$
@@ -116,11 +127,13 @@ $$
 **Vector:** $\mathbf{v} = (1, 1, 1)$
 
 **Magnitude:**
+
 $$
 ||\mathbf{v}|| = \sqrt{1 + 1 + 1} = \sqrt{3} \approx 1.732
 $$
 
 **Normalized vector:**
+
 $$
 \hat{\mathbf{v}} = \left( \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}} \right) \approx (0.577, 0.577, 0.577)
 $$
@@ -152,6 +165,7 @@ Division by zero is undefined. There is no "direction" for the zero vector.
 If $||\mathbf{v}||$ is extremely small (e.g., $10^{-15}$), division can cause numerical instability.
 
 **Solution:** Use a threshold:
+
 $$
 \text{if } ||\mathbf{v}|| < \epsilon: \text{ handle specially}
 $$
@@ -183,11 +197,13 @@ The famous "fast inverse square root" algorithm (from Quake III) approximates th
 The L2 (Euclidean) norm is most common, but other norms exist:
 
 **L1 normalization:**
+
 $$
 ||\mathbf{v}||_1 = |v_x| + |v_y| + |v_z|
 $$
 
 **L$\infty$ normalization:**
+
 $$
 ||\mathbf{v}||_\infty = \max(|v_x|, |v_y|, |v_z|)
 $$
@@ -201,6 +217,7 @@ Each gives a different "unit" vector. L2 is standard for geometric applications.
 **Surface normals:**
 
 Normals must be unit vectors for correct lighting calculations:
+
 $$
 \text{diffuse} = \max(0, \hat{\mathbf{n}} \cdot \hat{\mathbf{l}})
 $$
@@ -220,6 +237,7 @@ Unit quaternions represent rotations. Non-unit quaternions cause scaling artifac
 **Force direction:**
 
 Separate magnitude and direction:
+
 $$
 \mathbf{F} = F \cdot \hat{\mathbf{d}}
 $$
@@ -229,6 +247,7 @@ where $F$ is force magnitude and $\hat{\mathbf{d}}$ is direction.
 **Velocity direction:**
 
 Speed vs velocity direction:
+
 $$
 \mathbf{v} = |\mathbf{v}| \cdot \hat{\mathbf{v}}
 $$
@@ -277,6 +296,7 @@ $$
 $$
 
 **Solution:** Periodically re-normalize:
+
 $$
 \hat{\mathbf{v}} \leftarrow \frac{\hat{\mathbf{v}}}{||\hat{\mathbf{v}}||}
 $$
@@ -294,6 +314,7 @@ $$
 $$
 
 The scalar projection (component along $\mathbf{b}$):
+
 $$
 \text{comp}_{\mathbf{b}} \mathbf{a} = \mathbf{a} \cdot \hat{\mathbf{b}}
 $$
