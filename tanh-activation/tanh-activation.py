@@ -1,11 +1,9 @@
 import numpy as np
 
-def tanh(x):
+def tanh(x: list) -> np.ndarray:
     """
-    Implement Tanh activation function.
+    Returns a NumPy array with the same shape as x.
     """
-    x = np.array(x)
-    q = np.exp(x) - np.exp(-x)
-    p = np.exp(x) + np.exp(-x)
-    return q/p
+    x = np.asarray(x,dtype=float)
+    return np.tanh(x)
     pass
