@@ -4,7 +4,6 @@ def expected_value_discrete(x: list, p: list) -> float:
     """
     Returns the expected value as a Python float.
     """
-    x = np.asarray(x,dtype=float)
-    p = np.asarray(p,dtype = float)
-    return np.dot(x,p)
+    x,p = (np.asarray(m,dtype=np.float64) for m in (x,p))
+    return np.sum(x*p)
     pass
