@@ -1,13 +1,9 @@
 import numpy as np
 
-def manhattan_distance(x, y):
+def manhattan_distance(x: list, y: list) -> float:
     """
-    Compute the Manhattan (L1) distance between vectors x and y.
-    Must return a float.
-
+    Returns the Manhattan distance as a Python float.
     """
-    x = np.array(x)
-    y = np.array(y)
-    q = np.sum(abs(x-y))
-    return float(q)
+    x,y = (np.asarray(m,dtype=int) for m in (x,y))
+    return np.abs(x-y).sum()
     pass
