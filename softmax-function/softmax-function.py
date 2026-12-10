@@ -1,17 +1,11 @@
 import numpy as np
 
-def softmax(x):
+def softmax(x: list) -> np.ndarray:
     """
-    Compute the softmax of input x.
-    Works for 1D or 2D NumPy arrays.
-    For 2D, compute row-wise softmax.
+    Returns stable softmax probabilities as a NumPy array matching the shape of x.
     """
-    x = np.array(x)
-    q = np.max(x,axis=-1,keepdims=True)
-    n = np.exp(x-q)
-    d = np.sum(n,axis=-1,keepdims=True)
-    return n/d
-    
-    
-    
+    x = np.asarray(x,dtype=float)
+    shifted = x - np.max(x,axis=-1,keepdims=True)
+    expx = np.exp(shifted)
+    return expx/np.sum(expx,axis=-1,keepdims=True)
     pass
