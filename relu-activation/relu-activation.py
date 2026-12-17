@@ -4,6 +4,5 @@ def relu(x) -> np.ndarray:
     """
     Returns a NumPy array with the same shape as x.
     """
-    x = np.asarray(x,dtype=float)
-    return np.maximum(0.0,x)
+    return np.maximum(0,x)
     pass
