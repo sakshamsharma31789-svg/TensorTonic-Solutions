@@ -4,9 +4,10 @@ def t_test_one_sample(x: list, mu0: float) -> float:
     """
     Returns the t-statistic as a float.
     """
-    x = np.asarray(x,dtype=np.float64)
-    mean = np.mean(x)
-    s = np.sqrt(np.sum((x - mean) ** 2) / (len(x) - 1))
-    t = (mean - mu0)/(s/np.sqrt(len(x)))
-    return t
+    n = len(x)
+    s = np.std(x,ddof=1)
+    if np.mean(x) == mu0:
+        return 0.0
+    else:
+        return (np.mean(x)-mu0)/(s/np.sqrt(n))
     pass
