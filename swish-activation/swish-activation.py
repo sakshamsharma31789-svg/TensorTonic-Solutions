@@ -1,10 +1,9 @@
 import numpy as np
 
-def swish(x):
+def swish(x: list) -> np.ndarray:
     """
-    Implement Swish activation function.
+    Returns a NumPy array with the same shape as x.
     """
-    x = np.array(x)
-    sigmoid = 1/(1+np.exp(-x))
-    return x*sigmoid
+    x = np.asarray(x,dtype=float)
+    return x/(1+np.exp(-x))
     pass
