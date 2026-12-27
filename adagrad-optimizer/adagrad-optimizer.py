@@ -1,13 +1,12 @@
 import numpy as np
 
-def adagrad_step(w, g, G, lr=0.01, eps=1e-8):
+def adagrad_step(w: list, g: list, G: list, lr: float = 0.01, eps: float = 1e-8) -> dict:
     """
-    Perform one AdaGrad update step.
+    Returns a dictionary with new_w and new_G.
     """
-    w = np.array(w)
-    g = np.array(g)
-    G = np.array(G)
-    G = G + g**2
-    w = w -(lr/(np.sqrt(G+eps)))*g
-    return w,G
+    w,g,G = (np.asarray(m,dtype=np.float64) for m in (w,g,G))
+    new_G = G + g**2
+    new_w = w - lr*(g/(new_G+eps)**0.5)
+    return {'new_G' : new_G,
+           'new_w' : new_w}
     pass
