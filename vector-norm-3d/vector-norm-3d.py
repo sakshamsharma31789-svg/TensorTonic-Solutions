@@ -4,6 +4,9 @@ def vector_norm_3d(v: list) -> float | np.ndarray:
     """
     Returns a float or a NumPy array.
     """
-    res = np.linalg.norm(v,axis=-1)
-    return float(res) if res.ndim ==0 else res
+    v = np.asarray(v,dtype=np.float64)
+    norm = np.sqrt(np.sum(v**2,axis = -1))
+    if norm.ndim==0:
+        return float(norm)
+    return norm
     pass
