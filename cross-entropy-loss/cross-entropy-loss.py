@@ -1,13 +1,12 @@
 import numpy as np
 
-def cross_entropy_loss(y_true, y_pred):
+def cross_entropy_loss(y_true: list[int], y_pred: list[list[float]]) -> float:
     """
-    Compute average cross-entropy loss for multi-class classification.
+    Returns the mean multiclass cross-entropy loss as a Python float.
     """
-    y_true = np.asarray(y_true)
     y_pred = np.asarray(y_pred)
-    N = len(y_true)
-    correct_class_probs = y_pred[np.arange(N),y_true]
-    loss = -np.mean(np.log(correct_class_probs))
-    return loss
+    index = np.arange(len(y_true))
+    probs = y_pred[index,y_true]
+    L = -np.log(probs)
+    return np.mean(L)
     pass
