@@ -33,6 +33,7 @@ In words: the $j$-th output is the dot product of the $j$-th row of $W$ with the
 **Input:** $x = [1, 2, 3]$ (3 features)
 
 **Weights:** 
+
 $$
 W = \begin{bmatrix} 0.1 & 0.2 & 0.3 \\ 0.4 & 0.5 & 0.6 \end{bmatrix}
 $$
@@ -41,11 +42,13 @@ $$
 **Bias:** $b = [0.1, 0.2]$
 
 **Computing output 1:**
+
 $$
 y_1 = (0.1)(1) + (0.2)(2) + (0.3)(3) + 0.1 = 0.1 + 0.4 + 0.9 + 0.1 = 1.5
 $$
 
 **Computing output 2:**
+
 $$
 y_2 = (0.4)(1) + (0.5)(2) + (0.6)(3) + 0.2 = 0.4 + 1.0 + 1.8 + 0.2 = 3.4
 $$
@@ -125,16 +128,19 @@ No matter how many linear layers you stack, the result is still a linear functio
 During training, we need gradients to update $W$ and $b$.
 
 **Gradient with respect to $W$:**
+
 $$
 \frac{\partial L}{\partial W} = \frac{\partial L}{\partial y} \cdot x^T
 $$
 
 **Gradient with respect to $b$:**
+
 $$
 \frac{\partial L}{\partial b} = \frac{\partial L}{\partial y}
 $$
 
 **Gradient with respect to $x$ (for backpropagating to earlier layers):**
+
 $$
 \frac{\partial L}{\partial x} = W^T \cdot \frac{\partial L}{\partial y}
 $$
